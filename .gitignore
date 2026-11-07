@@ -11,6 +11,14 @@ venv/
 .env
 .env.*
 !.env.example
+secretkeys.py
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Local data
+data/
+train.csv
+
+# macOS
+.DS_Store
