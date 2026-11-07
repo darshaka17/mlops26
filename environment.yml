@@ -1,0 +1,12 @@
+﻿name: mlops26
+channels:
+  - defaults
+  - https://repo.anaconda.com/pkgs/main
+  - https://repo.anaconda.com/pkgs/r
+  - https://repo.anaconda.com/pkgs/msys2
+dependencies:
+  - pandas
+  - python=3.11
+  - boto3
+  - ipykernel
+  - jupyterlab
