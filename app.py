@@ -1,9 +1,13 @@
 """Local dashboard for comparing prediction distributions from CSV files."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+
+DEMO_DIR = Path(__file__).parent / "examples"
 
 
 def parse_predictions(uploaded) -> pd.Series:
@@ -24,11 +28,20 @@ st.write("Загрузите CSV со столбцом `prediction`. Можно 
 baseline_file = st.file_uploader("Базовая выборка", type="csv", key="baseline")
 current_file = st.file_uploader("Новая выборка", type="csv", key="current")
 
+if baseline_file is None and current_file is None:
+    st.info("Сейчас показан синтетический учебный пример. Это не прогнозы модели и не реальные объявления. Загрузите свои CSV, чтобы заменить пример.")
+    sources = (
+        ("Базовая", DEMO_DIR / "demo_baseline.csv"),
+        ("Новая", DEMO_DIR / "demo_current.csv"),
+    )
+else:
+    sources = (("Базовая", baseline_file), ("Новая", current_file))
+
 samples = {}
-for name, uploaded in (("Базовая", baseline_file), ("Новая", current_file)):
-    if uploaded is not None:
+for name, source in sources:
+    if source is not None:
         try:
-            samples[name] = parse_predictions(uploaded)
+            samples[name] = parse_predictions(source)
         except (ValueError, pd.errors.ParserError, UnicodeDecodeError) as error:
             st.error(f"{name}: {error}")
 
