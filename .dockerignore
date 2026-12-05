@@ -1,0 +1,10 @@
+.git
+.env*
+secretkeys.py
+data/
+*.csv
+*.pkl
+*.ipynb
+mlruns/
+__pycache__/
+.pytest_cache/
