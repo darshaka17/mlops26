@@ -56,3 +56,5 @@ Invoke-RestMethod -Uri http://localhost:8000/predict -Method Post -ContentType '
 ## Тесты
 
 `python -m pytest -q` проверяет чтение и подготовку CSV с подставным S3-клиентом, преобразования и предсказания Pipeline, сохранение/загрузку модели и HTTP-эндпоинт через FastAPI TestClient. Реальные S3-ключи, Docker и полное обучение для тестов не нужны.
+
+GitHub Actions запускает те же тесты при `push` и `pull_request` без S3-секретов и Docker.
