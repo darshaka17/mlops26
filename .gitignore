@@ -19,6 +19,10 @@ secretkeys.py
 # Local data
 data/
 train.csv
+*.pkl
+mlruns/
+mlartifacts/
+predictions*.csv
 
 # macOS
 .DS_Store
